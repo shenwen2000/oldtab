@@ -1,0 +1,44 @@
+{
+  "name": "oldtab",
+  "version": "0.1.0",
+  "description": "Switch static builds under an open browser tab and test deployment recovery in Playwright.",
+  "type": "module",
+  "license": "MIT",
+  "author": "shenwen2000",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shenwen2000/oldtab.git"
+  },
+  "homepage": "https://github.com/shenwen2000/oldtab#readme",
+  "bugs": "https://github.com/shenwen2000/oldtab/issues",
+  "keywords": ["playwright", "vite", "deployment", "e2e", "version-skew", "chunk-loading"],
+  "engines": { "node": ">=22.12.0" },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./playwright": {
+      "types": "./src/playwright.d.ts",
+      "import": "./src/playwright.js"
+    }
+  },
+  "bin": { "oldtab": "bin/oldtab.js" },
+  "files": ["bin/", "src/", "demo/", "README.zh-CN.md"],
+  "scripts": {
+    "demo": "node bin/oldtab.js demo",
+    "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "test:pack": "node tests/package-smoke.js"
+  },
+  "peerDependencies": { "@playwright/test": "^1.55.0" },
+  "peerDependenciesMeta": { "@playwright/test": { "optional": true } },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.15.30",
+    "typescript": "5.9.3",
+    "vite": "^8.0.13"
+  }
+}

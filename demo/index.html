@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OldTab · Deployment lab</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/lab.css">
+  <script type="module" src="/lab.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <div class="wordmark"><img src="/mark.svg" alt="" width="34" height="34">OldTab</div>
+      <span class="tag" id="tag">Deployment lab</span>
+      <nav>
+        <button id="language" type="button" lang="zh-CN">中文</button>
+        <a href="https://github.com/shenwen2000/oldtab" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1 id="title">Will your draft survive a deploy?</h1>
+      <p id="subtitle">Edit the draft in A. Deploy B without closing the tab, then preview your text.</p>
+    </section>
+    <section id="policies" aria-labelledby="policyLabel">
+      <div class="control-line">
+        <h2 id="policyLabel">Recovery strategy</h2>
+        <button id="reset" type="button"><span aria-hidden="true">↻</span> <span id="resetLabel">Restart</span></button>
+      </div>
+      <div class="modes" role="group" aria-labelledby="policyLabel">
+        <button type="button" data-mode="reload" aria-pressed="true"><i></i><span>Reload only</span></button>
+        <button type="button" data-mode="save" aria-pressed="false"><i></i><span>Save draft</span></button>
+        <button type="button" data-mode="resume" aria-pressed="false"><i></i><span>Resume preview</span></button>
+        <button type="button" data-mode="retain" aria-pressed="false"><i></i><span>Keep old assets</span></button>
+      </div>
+      <p id="detail"></p>
+    </section>
+    <div class="workspace">
+      <section class="browser" aria-label="Sample editor">
+        <div class="chrome">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span id="tabLabel">Open tab</span>
+          <span class="host" id="host"></span>
+        </div>
+        <iframe id="editor" title="Draft editor" referrerpolicy="origin"></iframe>
+      </section>
+      <section class="trace" aria-labelledby="traceLabel">
+        <div class="trace-header">
+          <h2 id="traceLabel">Request log</h2>
+          <span class="server"><i></i><span id="active">Server A</span></span>
+        </div>
+        <ol id="events" aria-live="polite"></ol>
+        <dl>
+          <div><dt id="draftLabel">Draft</dt><dd id="hasDraft">—</dd></div>
+          <div><dt id="previewLabel">Preview</dt><dd id="hasPreview">—</dd></div>
+        </dl>
+      </section>
+    </div>
+    <aside id="summary" aria-live="polite" aria-atomic="true">
+      <span id="symbol" aria-hidden="true">→</span>
+      <div><h2 id="outcome"></h2><p id="why"></p></div>
+    </aside>
+    <footer><span id="scope"></span><code>oldtab demo</code></footer>
+  </main>
+</body>
+</html>

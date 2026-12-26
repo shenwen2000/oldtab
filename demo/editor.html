@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-release="__RELEASE__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open draft · __RELEASE__</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <main>
+    <div class="head">
+      <label for="draft" id="label">Draft</label>
+      <span id="release">Build __RELEASE__</span>
+    </div>
+    <textarea id="draft" autocomplete="off" spellcheck="false" maxlength="300" rows="3"></textarea>
+    <section id="result" hidden>
+      <h2 id="caption">Preview</h2>
+      <output id="preview" for="draft"></output>
+    </section>
+    <footer>
+      <span id="hint"></span>
+      <button id="action" type="button" disabled></button>
+    </footer>
+  </main>
+</body>
+</html>
