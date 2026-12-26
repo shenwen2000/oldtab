@@ -13,7 +13,7 @@ try {
   const [pkg] = JSON.parse(run([npm, 'pack', '--pack-destination', temp,
     '--cache', join(temp, 'pack-cache'), '--ignore-scripts', '--json'], process.cwd()))
   const contents = pkg.files.map(file => file.path)
-  for (const name of ['src/index.js', 'src/index.d.ts', 'src/playwright.js', 'src/playwright.d.ts',
+  for (const name of ['src/index.cjs', 'src/index.d.cts', 'src/playwright.cjs', 'src/playwright.d.cts',
     'bin/oldtab.js', 'demo/index.html', 'demo/editor.js', 'README.md', 'README.zh-CN.md', 'LICENSE']) {
     assert.ok(contents.includes(name), name + ' missing from archive')
   }
@@ -22,6 +22,8 @@ try {
   run([npm, 'install', '--no-save', '--ignore-scripts', '--no-fund', '--no-audit', '--offline',
     '--cache', join(temp, 'cache'), join(temp, pkg.filename)])
   assert.match(run(['node_modules/oldtab/bin/oldtab.js', '--help']), /oldtab demo/)
+  run(['--input-type=commonjs', '-e',
+    "require('node:assert/strict').equal(typeof require('oldtab').createDeployment, 'function')"])
   for (const release of ['A', 'B']) {
     await mkdir(join(temp, release))
     await writeFile(join(temp, release, 'index.html'), release)

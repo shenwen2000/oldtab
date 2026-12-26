@@ -4,8 +4,8 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createDeployment } from '../src/index.js'
-import { listen, lookup, reply, sendFile, stop } from '../src/static.js'
+import { createDeployment } from '../src/index.cjs'
+import { listen, lookup, reply, sendFile, stop } from '../src/static.cjs'
 
 const here = fileURLToPath(new URL('./', import.meta.url))
 

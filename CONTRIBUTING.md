@@ -13,9 +13,9 @@ Set `CHROME_PATH` to an existing Chrome executable to use it for local Chromium 
 
 ## Where a change belongs
 
-- `src/index.js` owns one deployment and its request log. Keep it usable without a browser.
-- `src/static.js` handles static files. Serve only build outputs on loopback.
-- `src/playwright.js` provides the optional fixture. Keep the public types alongside the implementation.
+- `src/index.cjs` owns one deployment and its request log. Keep it usable without a browser.
+- `src/static.cjs` handles static files. Serve only build outputs on loopback.
+- `src/playwright.cjs` provides the optional fixture. Keep the public types alongside the implementation.
 - `demo/` holds the local UI and the sample builds it serves. Update both languages when changing a label.
 - `tests/vite.spec.ts` exercises real production builds, including a removed lazy chunk and the recovery path.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 import { createInterface } from 'node:readline'
-import { createDeployment } from '../src/index.js'
+import { createDeployment } from '../src/index.cjs'
 import { startDemo } from '../demo/server.js'
 
 const help = `OldTab • test an open tab across a frontend deploy

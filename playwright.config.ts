@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: '**/*.spec.ts',
+  testMatch: ['**/*.spec.ts', '**/*.spec.cjs'],
   fullyParallel: true,
   workers: 2,
   forbidOnly: !!process.env.CI,

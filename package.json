@@ -13,14 +13,18 @@
   "bugs": "https://github.com/shenwen2000/oldtab/issues",
   "keywords": ["playwright", "vite", "deployment", "e2e", "version-skew", "chunk-loading"],
   "engines": { "node": ">=22.12.0" },
+  "types": "./src/index.d.cts",
+  "typesVersions": {
+    "*": { "playwright": ["src/playwright.d.cts"] }
+  },
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.js"
+      "types": "./src/index.d.cts",
+      "default": "./src/index.cjs"
     },
     "./playwright": {
-      "types": "./src/playwright.d.ts",
-      "import": "./src/playwright.js"
+      "types": "./src/playwright.d.cts",
+      "default": "./src/playwright.cjs"
     }
   },
   "bin": { "oldtab": "bin/oldtab.js" },

@@ -12,7 +12,13 @@ OldTab 在同一个本机地址提供两份静态构建。在 Playwright 测试�
 
 ## 一分钟试用
 
-准备 Node.js **22.12 或更新版本**。克隆后可直接运行本地演示，无须先安装依赖或登录。
+准备 Node.js **22.12 或更新版本**。下面这条命令会下载 GitHub 主分支的当前版本并运行本地演示。
+
+```sh
+npx https://github.com/shenwen2000/oldtab/archive/refs/heads/main.tar.gz demo
+```
+
+也可以先克隆仓库再运行，无须安装演示依赖或登录。
 
 ```sh
 git clone https://github.com/shenwen2000/oldtab.git
@@ -101,7 +107,7 @@ node bin/oldtab.js serve ./dist-a ./dist-b --spa --port 4173
 
 已安装包的项目可以用 `npx oldtab serve ./dist-a ./dist-b`。加 `--retain` 保留旧资源，或用 `--base /app/` 匹配构建时指定的公开路径。
 
-核心模块为 ESM，只使用 Node 内置模块。
+核心模块只使用 Node 内置模块。两个入口都支持 ESM 的 `import` 和 CommonJS 的 `require`。
 
 ```js
 import { createDeployment } from 'oldtab'

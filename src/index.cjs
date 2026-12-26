@@ -1,11 +1,12 @@
-import { createServer } from 'node:http'
-import { extname } from 'node:path'
-import { basePath, listen, lookup, parsePath, readBuild, reply, sendFile, stop } from './static.js'
+'use strict'
+const { createServer } = require('node:http')
+const { extname } = require('node:path')
+const { basePath, listen, lookup, parsePath, readBuild, reply, sendFile, stop } = require('./static.cjs')
 
 const scenarios = ['before', 'after', 'replace', 'retain']
 
 /** Start one isolated local deployment. Both directories must stay unchanged until close(). */
-export async function createDeployment(options = {}) {
+async function createDeployment(options = {}) {
   const { from, to, scenario = 'replace', spa = false, port = 0, assetMaxAge = 0 } = options
   if (!scenarios.includes(scenario)) throw new TypeError('scenario must be ' + scenarios.join(', '))
   if (typeof spa !== 'boolean') throw new TypeError('spa must be a boolean')
@@ -117,3 +118,5 @@ export async function createDeployment(options = {}) {
     }
   }
 }
+
+exports.createDeployment = createDeployment

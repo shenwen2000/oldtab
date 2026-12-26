@@ -1,7 +1,8 @@
-import { createReadStream } from 'node:fs'
-import { lstat, realpath, stat } from 'node:fs/promises'
-import { extname, join } from 'node:path'
-import { pipeline } from 'node:stream/promises'
+'use strict'
+const { createReadStream } = require('node:fs')
+const { lstat, realpath, stat } = require('node:fs/promises')
+const { extname, join } = require('node:path')
+const { pipeline } = require('node:stream/promises')
 
 const types = new Map(Object.entries({
   '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8',
@@ -16,7 +17,7 @@ const types = new Map(Object.entries({
   '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.pdf': 'application/pdf'
 }))
 
-export function parsePath(raw) {
+function parsePath(raw) {
   if (typeof raw !== 'string' || !raw.startsWith('/')) return null
   let path
   try { path = decodeURIComponent(raw.split(/[?#]/, 1)[0]) } catch { return null }
@@ -29,7 +30,7 @@ export function parsePath(raw) {
   return path
 }
 
-export function basePath(input) {
+function basePath(input) {
   if (parsePath(input) !== input || !/^\/[a-zA-Z0-9._~/-]*$/.test(input)) {
     throw new TypeError('basePath must be an absolute URL path such as /app/')
   }
@@ -37,7 +38,7 @@ export function basePath(input) {
 }
 
 // Walk each component instead of following symbolic links out of a build directory.
-export async function lookup(root, relative) {
+async function lookup(root, relative) {
   let path = root
   const nodes = relative.split('/').filter(Boolean)
   if (!nodes.length || relative.endsWith('/')) nodes.push('index.html')
@@ -70,7 +71,7 @@ export async function lookup(root, relative) {
   return null
 }
 
-export async function readBuild(dir, key) {
+async function readBuild(dir, key) {
   if (typeof dir !== 'string' || !dir.trim()) throw new TypeError(key + ' must be a build directory')
   try {
     const root = await realpath(dir)
@@ -81,7 +82,7 @@ export async function readBuild(dir, key) {
   }
 }
 
-export function reply(res, status, text) {
+function reply(res, status, text) {
   res.writeHead(status, {
     'Content-Type': 'text/plain; charset=utf-8',
     'Cache-Control': 'no-store',
@@ -90,7 +91,7 @@ export function reply(res, status, text) {
   res.end(text)
 }
 
-export async function sendFile(req, res, file, source, maxAge) {
+async function sendFile(req, res, file, source, maxAge) {
   res.writeHead(200, {
     'Content-Type': file.type,
     'Content-Length': file.size,
@@ -102,7 +103,7 @@ export async function sendFile(req, res, file, source, maxAge) {
   await pipeline(createReadStream(file.path), res)
 }
 
-export async function listen(server, port) {
+async function listen(server, port) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) {
     throw new RangeError('port must be an integer between 0 and 65535')
   }
@@ -116,9 +117,18 @@ export async function listen(server, port) {
   return 'http://127.0.0.1:' + server.address().port
 }
 
-export function stop(server) {
+function stop(server) {
   return new Promise((resolve, reject) => {
     server.close(error => error ? reject(error) : resolve())
     server.closeAllConnections()
   })
 }
+
+exports.parsePath = parsePath
+exports.basePath = basePath
+exports.lookup = lookup
+exports.readBuild = readBuild
+exports.reply = reply
+exports.sendFile = sendFile
+exports.listen = listen
+exports.stop = stop

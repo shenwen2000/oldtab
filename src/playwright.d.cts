@@ -2,10 +2,10 @@ import type {
   Fixtures, PlaywrightTestArgs, PlaywrightTestOptions, PlaywrightWorkerArgs,
   PlaywrightWorkerOptions, TestType
 } from '@playwright/test'
-import type { DeploymentOptions, Deployment } from './index.js'
+import type { DeploymentOptions, Deployment } from './index.cjs'
 
 export { expect } from '@playwright/test'
-export type { DeploymentOptions, Deployment, DeploymentReport, Scenario } from './index.js'
+export type { DeploymentOptions, Deployment, DeploymentReport, Scenario } from './index.cjs'
 
 export interface OldTabFixtures {
   oldtab: DeploymentOptions | undefined

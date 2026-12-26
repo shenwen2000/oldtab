@@ -1,7 +1,6 @@
-import { test as base, expect } from '@playwright/test'
-import { createDeployment } from './index.js'
-
-export { expect }
+'use strict'
+const { test: base, expect } = require('@playwright/test')
+const { createDeployment } = require('./index.cjs')
 
 function failureSummary(report) {
   const notes = [
@@ -41,7 +40,7 @@ function observeNavigations(page, origin) {
   }
 }
 
-export const oldtabFixtures = {
+const oldtabFixtures = {
   oldtab: [undefined, { option: true }],
   deploy: async ({ oldtab, page }, use, testInfo) => {
     if (!oldtab) {
@@ -71,4 +70,6 @@ export const oldtabFixtures = {
   }
 }
 
-export const test = base.extend(oldtabFixtures)
+exports.expect = expect
+exports.oldtabFixtures = oldtabFixtures
+exports.test = base.extend(oldtabFixtures)

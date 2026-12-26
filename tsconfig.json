@@ -9,5 +9,5 @@
     "skipLibCheck": false,
     "types": ["node"]
   },
-  "include": ["src/*.d.ts", "tests/*.ts", "examples/*.ts", "playwright.config.ts"]
+  "include": ["src/*.d.cts", "tests/*.ts", "playwright.config.ts"]
 }

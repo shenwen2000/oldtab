@@ -12,7 +12,13 @@ OldTab serves two static builds on one loopback origin. Call `await deploy.swap(
 
 ## Try it in a minute
 
-With Node.js **22.12+**, the interactive demo runs straight from a checkout. No package install or account required.
+With Node.js **22.12+**, try it directly from GitHub. This downloads and runs the current main branch.
+
+```sh
+npx https://github.com/shenwen2000/oldtab/archive/refs/heads/main.tar.gz demo
+```
+
+Or run from a checkout. The demo needs no dependency install or account.
 
 ```sh
 git clone https://github.com/shenwen2000/oldtab.git
@@ -104,7 +110,7 @@ node bin/oldtab.js serve ./dist-a ./dist-b --spa --port 4173
 
 After installing the package you can use `npx oldtab serve ./dist-a ./dist-b`. Add `--retain` to keep old assets or `--base /app/` for builds generated with that public path.
 
-The core module is ESM and uses only Node's standard library.
+The core uses only Node's standard library. Both entry points support ESM `import` and CommonJS `require`.
 
 ```js
 import { createDeployment } from 'oldtab'
